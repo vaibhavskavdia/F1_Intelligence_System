@@ -1,0 +1,54 @@
+2026-04-08 08:20:30,183 - 72 - root - INFO - Creating directory:data/raw/races for file .gitkeep
+2026-04-08 08:20:30,183 - 77 - root - INFO - creating empty file:data/raw/races/.gitkeep
+2026-04-08 08:20:30,183 - 72 - root - INFO - Creating directory:data/raw/drivers for file .gitkeep
+2026-04-08 08:20:30,183 - 77 - root - INFO - creating empty file:data/raw/drivers/.gitkeep
+2026-04-08 08:20:30,184 - 72 - root - INFO - Creating directory:data/raw/constructors for file .gitkeep
+2026-04-08 08:20:30,184 - 77 - root - INFO - creating empty file:data/raw/constructors/.gitkeep
+2026-04-08 08:20:30,184 - 72 - root - INFO - Creating directory:data/processed for file .gitkeep
+2026-04-08 08:20:30,184 - 77 - root - INFO - creating empty file:data/processed/.gitkeep
+2026-04-08 08:20:30,184 - 72 - root - INFO - Creating directory:data/db for file .gitkeep
+2026-04-08 08:20:30,184 - 77 - root - INFO - creating empty file:data/db/.gitkeep
+2026-04-08 08:20:30,185 - 72 - root - INFO - Creating directory:src for file __init__.py
+2026-04-08 08:20:30,185 - 77 - root - INFO - creating empty file:src/__init__.py
+2026-04-08 08:20:30,185 - 72 - root - INFO - Creating directory:src/data/ingestion for file __init__.py
+2026-04-08 08:20:30,185 - 77 - root - INFO - creating empty file:src/data/ingestion/__init__.py
+2026-04-08 08:20:30,185 - 72 - root - INFO - Creating directory:src/data/ingestion for file ingest_race_data.py
+2026-04-08 08:20:30,185 - 77 - root - INFO - creating empty file:src/data/ingestion/ingest_race_data.py
+2026-04-08 08:20:30,185 - 72 - root - INFO - Creating directory:src/data/loaders for file __init__.py
+2026-04-08 08:20:30,185 - 77 - root - INFO - creating empty file:src/data/loaders/__init__.py
+2026-04-08 08:20:30,185 - 72 - root - INFO - Creating directory:src/data/loaders for file postgres_loader.py
+2026-04-08 08:20:30,186 - 77 - root - INFO - creating empty file:src/data/loaders/postgres_loader.py
+2026-04-08 08:20:30,186 - 72 - root - INFO - Creating directory:src/data/schema for file schema.sql
+2026-04-08 08:20:30,186 - 77 - root - INFO - creating empty file:src/data/schema/schema.sql
+2026-04-08 08:20:30,186 - 72 - root - INFO - Creating directory:src/features for file build_features.py
+2026-04-08 08:20:30,186 - 77 - root - INFO - creating empty file:src/features/build_features.py
+2026-04-08 08:20:30,186 - 72 - root - INFO - Creating directory:src/features for file feature_store.py
+2026-04-08 08:20:30,186 - 77 - root - INFO - creating empty file:src/features/feature_store.py
+2026-04-08 08:20:30,186 - 72 - root - INFO - Creating directory:src/models/lstm for file lstm_model.py
+2026-04-08 08:20:30,187 - 77 - root - INFO - creating empty file:src/models/lstm/lstm_model.py
+2026-04-08 08:20:30,187 - 72 - root - INFO - Creating directory:src/models/boosting for file xgboost_model.py
+2026-04-08 08:20:30,187 - 77 - root - INFO - creating empty file:src/models/boosting/xgboost_model.py
+2026-04-08 08:20:30,187 - 72 - root - INFO - Creating directory:src/models/ranking for file lambdamart.py
+2026-04-08 08:20:30,187 - 77 - root - INFO - creating empty file:src/models/ranking/lambdamart.py
+2026-04-08 08:20:30,187 - 72 - root - INFO - Creating directory:src/pipelines for file training_pipeline.py
+2026-04-08 08:20:30,187 - 77 - root - INFO - creating empty file:src/pipelines/training_pipeline.py
+2026-04-08 08:20:30,188 - 72 - root - INFO - Creating directory:src/pipelines for file inference_pipeline.py
+2026-04-08 08:20:30,188 - 77 - root - INFO - creating empty file:src/pipelines/inference_pipeline.py
+2026-04-08 08:20:30,188 - 72 - root - INFO - Creating directory:src/api for file main.py
+2026-04-08 08:20:30,188 - 77 - root - INFO - creating empty file:src/api/main.py
+2026-04-08 08:20:30,188 - 72 - root - INFO - Creating directory:src/analytics for file shap_analysis.py
+2026-04-08 08:20:30,189 - 77 - root - INFO - creating empty file:src/analytics/shap_analysis.py
+2026-04-08 08:20:30,189 - 72 - root - INFO - Creating directory:src/analytics for file simulation.py
+2026-04-08 08:20:30,189 - 77 - root - INFO - creating empty file:src/analytics/simulation.py
+2026-04-08 08:20:30,189 - 72 - root - INFO - Creating directory:src/utils for file config.py
+2026-04-08 08:20:30,189 - 77 - root - INFO - creating empty file:src/utils/config.py
+2026-04-08 08:20:30,189 - 72 - root - INFO - Creating directory:src/utils for file logger.py
+2026-04-08 08:20:30,189 - 77 - root - INFO - creating empty file:src/utils/logger.py
+2026-04-08 08:20:30,189 - 72 - root - INFO - Creating directory:configs for file config.yaml
+2026-04-08 08:20:30,189 - 77 - root - INFO - creating empty file:configs/config.yaml
+2026-04-08 08:20:30,189 - 77 - root - INFO - creating empty file:requirements.txt
+2026-04-08 08:20:30,189 - 80 - root - INFO - README.md: already exists
+2026-04-08 08:20:30,190 - 77 - root - INFO - creating empty file:.env
+2026-04-08 08:20:30,190 - 77 - root - INFO - creating empty file:.gitignore
+2026-04-08 08:20:30,190 - 77 - root - INFO - creating empty file:Dockerfile
+2026-04-08 08:20:30,190 - 77 - root - INFO - creating empty file:setup.py
