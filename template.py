@@ -40,7 +40,7 @@ list_of_files = [
     "src/pipelines/inference_pipeline.py",
 
     # API
-    "src/api/main.py",
+    "src/api/api.py",
 
     # ANALYTICS
     "src/analytics/shap_analysis.py",
