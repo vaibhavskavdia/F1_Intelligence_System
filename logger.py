@@ -1,8 +1,9 @@
 import logging
 import os
+import sys
 from datetime import datetime
 
-# Log directory
+# Create logs directory
 LOG_DIR = os.path.join(os.getcwd(), "logs")
 os.makedirs(LOG_DIR, exist_ok=True)
 
@@ -10,13 +11,26 @@ os.makedirs(LOG_DIR, exist_ok=True)
 LOG_FILE = f"{datetime.now().strftime('%d_%m_%Y_%H_%M_%S')}.log"
 LOG_FILE_PATH = os.path.join(LOG_DIR, LOG_FILE)
 
-# Logging configuration
-logging.basicConfig(
-    filename=LOG_FILE_PATH,
-    format="%(asctime)s - %(lineno)d - %(name)s - %(levelname)s - %(message)s",
-    level=logging.INFO,
-    force=True   # 🔥 VERY IMPORTANT
+# Formatter
+FORMATTER = logging.Formatter(
+    "%(asctime)s | %(name)s | %(levelname)s | %(message)s"
 )
 
-# Create logger object
-logger = logging.getLogger("F1_Intellegence_System")
+def get_logger(name: str):
+    logger = logging.getLogger(name)
+
+    if not logger.handlers:
+        logger.setLevel(logging.INFO)
+
+        # File handler
+        file_handler = logging.FileHandler(LOG_FILE_PATH)
+        file_handler.setFormatter(FORMATTER)
+
+        # Console handler
+        console_handler = logging.StreamHandler(sys.stdout)
+        console_handler.setFormatter(FORMATTER)
+
+        logger.addHandler(file_handler)
+        logger.addHandler(console_handler)
+
+    return logger

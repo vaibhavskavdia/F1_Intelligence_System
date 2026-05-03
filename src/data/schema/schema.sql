@@ -64,3 +64,32 @@ CREATE TABLE qualifying (
     FOREIGN KEY (driver_id) REFERENCES drivers(driver_id),
     FOREIGN KEY (constructor_id) REFERENCES constructors(constructor_id)
 );
+CREATE TABLE status (
+    status_id INT PRIMARY KEY,
+    status_text TEXT
+);
+CREATE TABLE constructor_results (
+    constructor_results_id INT PRIMARY KEY,
+    race_id INT,
+    constructor_id INT,
+    points FLOAT,
+    status VARCHAR(50)
+);
+CREATE TABLE driver_standings (
+    driver_standings_id INT PRIMARY KEY,
+    race_id INT,
+    driver_id INT,
+    points FLOAT,
+    position INT,
+    positionText VARCHAR(10),
+    wins INT
+);
+CREATE TABLE constructor_standings (
+    constructor_standings_id INT PRIMARY KEY,
+    race_id INT,
+    constructor_id INT,
+    points FLOAT,
+    position INT,
+    positionText VARCHAR(10),
+    wins INT
+);

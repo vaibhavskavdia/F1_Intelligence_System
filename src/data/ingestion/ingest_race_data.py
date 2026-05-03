@@ -65,7 +65,71 @@ class DataIngestionPipeline:
         df = df[["race_id", "season", "round", "circuit_name", "date"]].drop_duplicates()
 
         return df
+    
+    def transform_status(self, df: pd.DataFrame) -> pd.DataFrame:
+        self.validate_columns(df, ["statusId", "status"], "status")
 
+        df = df.rename(columns={
+            "statusId": "status_id",
+            "status": "status_text"
+        })
+
+        df = df.drop_duplicates(subset=["status_id"])
+
+        return df
+    
+    def transform_constructor_results(self, df: pd.DataFrame) -> pd.DataFrame:
+        self.validate_columns(df, [
+            "constructorResultsId", "raceId", "constructorId", "points", "status"
+        ], "constructor_results")
+
+        df = df.rename(columns={
+            "constructorResultsId": "constructor_results_id",
+            "raceId": "race_id",
+            "constructorId": "constructor_id"
+        })
+
+        df["points"] = pd.to_numeric(df["points"], errors="coerce")
+
+        df = df[[
+            "constructor_results_id",
+            "race_id",
+            "constructor_id",
+            "points"
+        ]]
+
+        df = df.drop_duplicates(subset=["race_id", "constructor_id"])
+
+        return df
+    
+    def transform_driver_standings(self, df: pd.DataFrame) -> pd.DataFrame:
+        self.validate_columns(df, [
+            "driverStandingsId", "raceId", "driverId",
+            "points", "position", "wins"
+        ], "driver_standings")
+
+        df = df.rename(columns={
+            "driverStandingsId": "driver_standings_id",
+            "raceId": "race_id",
+            "driverId": "driver_id"
+        })
+
+        df["points"] = pd.to_numeric(df["points"], errors="coerce")
+        df["position"] = pd.to_numeric(df["position"], errors="coerce")
+        df["wins"] = pd.to_numeric(df["wins"], errors="coerce")
+
+        df = df[[
+            "driver_standings_id",
+            "race_id",
+            "driver_id",
+            "points",
+            "position",
+            "wins"
+        ]]
+
+        df = df.drop_duplicates(subset=["race_id", "driver_id"])
+
+        return df
     def transform_results(self, df: pd.DataFrame) -> pd.DataFrame:
         self.validate_columns(df, [
             "raceId", "driverId", "constructorId",
@@ -108,6 +172,34 @@ class DataIngestionPipeline:
 
         return df
 
+    def transform_constructor_standings(self, df: pd.DataFrame) -> pd.DataFrame:
+        self.validate_columns(df, [
+            "constructorStandingsId", "raceId", "constructorId",
+            "points", "position", "wins"
+        ], "constructor_standings")
+
+        df = df.rename(columns={
+            "constructorStandingsId": "constructor_standings_id",
+            "raceId": "race_id",
+            "constructorId": "constructor_id"
+        })
+
+        df["points"] = pd.to_numeric(df["points"], errors="coerce")
+        df["position"] = pd.to_numeric(df["position"], errors="coerce")
+        df["wins"] = pd.to_numeric(df["wins"], errors="coerce")
+
+        df = df[[
+            "constructor_standings_id",
+            "race_id",
+            "constructor_id",
+            "points",
+            "position",
+            "wins"
+        ]]
+
+        df = df.drop_duplicates(subset=["race_id", "constructor_id"])
+
+        return df
     def transform_qualifying(self, df: pd.DataFrame) -> pd.DataFrame:
         self.validate_columns(df, [
             "qualifyId", "raceId", "driverId",
@@ -185,7 +277,10 @@ class DataIngestionPipeline:
             races = self.transform_races(self.load_csv("races.csv"))
             results = self.transform_results(self.load_csv("results.csv"))
             qualifying = self.transform_qualifying(self.load_csv("qualifying.csv"))
-
+            constructor_results = self.transform_constructor_results(self.load_csv("constructor_results.csv"))
+            constructor_standings = self.transform_constructor_standings(self.load_csv("constructor_standings.csv"))
+            driver_standings = self.transform_driver_standings(self.load_csv("driver_standings.csv"))
+            status = self.transform_status(self.load_csv("status.csv"))
             logger.info("Transformation completed")
 
             self.insert_data(drivers, "drivers", ["driver_id"])
@@ -193,7 +288,11 @@ class DataIngestionPipeline:
             self.insert_data(races, "races", ["race_id"])
             self.insert_data(results, "results", ["race_id", "driver_id"])
             self.insert_data(qualifying, "qualifying", ["race_id", "driver_id"])
-
+            self.insert_data(status, "status", ["status_id"])
+            self.insert_data(driver_standings, "driver_standings", ["race_id", "driver_id"])
+            self.insert_data(constructor_standings, "constructor_standings", ["race_id", "constructor_id"])
+            self.insert_data(constructor_results, "constructor_results", ["race_id", "constructor_id"])
+            self.insert_data(status, "status", ["status_id"])
             logger.info("Data ingestion completed successfully")
 
         except Exception as e:
